@@ -98,7 +98,10 @@ export function ImportFromServerDialog(props: ImportFromServerDialogProps) {
     labels,
   } = props
 
-  const [path, setPath] = useState(startPath ?? "")
+  // The selection must start empty: startPath is only where the browser
+  // opens. Pre-selecting it would leave the (often inside-the-asset-folder)
+  // starting path as the submitted value even after the user navigates away.
+  const [path, setPath] = useState("")
   const [selectedEntries, setSelectedEntries] = useState<DirectoryFileEntry[]>(
     [],
   )
